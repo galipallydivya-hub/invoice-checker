@@ -1,6 +1,6 @@
 # invoice-checker
 AI tool that reads supplier invoices, extracts the key fields and flags which need human review.
-# <The Invoice>: <Galipally Divya>
+# The Invoice That Almost Got Paid: Galipally Divya
 ## The problem, in my words
 ## Questions I asked (and the answers), and questions I'd still ask
 ## Assumptions I made

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Invoice Checker</title> 
+<title>Invoice Checker</title>
 <style>
 body{font-family:system-ui,sans-serif;max-width:760px;margin:auto;padding:16px;color:#222}
 input{padding:6px;box-sizing:border-box;width:100%}
@@ -167,6 +167,23 @@ $("approve").onclick = () => {
   $("result").hidden = true;
   $("msg").textContent = "Approved and recorded for duplicate checks.";
 };
+</script>
+<div style="max-width:900px;margin:24px auto;padding:20px;background:#fff;border-radius:16px;font-family:Arial">
+<h2>Try a sample invoice (no API key needed)</h2>
+<button onclick="showSample('clean')" style="padding:12px;margin:4px">Clean invoice</button>
+<button onclick="showSample('missing')" style="padding:12px;margin:4px">Missing information</button>
+<button onclick="showSample('mismatch')" style="padding:12px;margin:4px">Total mismatch</button>
+<div id="sampleResult" style="margin-top:16px;line-height:1.7"></div>
+</div>
+<script>
+function showSample(type){
+const data={
+clean:"<h3>INV-1001 - Acme Supplies</h3><p>Subtotal: Rs 10,000<br>GST 18%: Rs 1,800<br><b>Total: Rs 11,800</b></p><p>Vendor found<br>GSTIN found<br>Date found<br>Math correct</p><h3 style='color:green'>Ready to approve</h3>",
+missing:"<h3>INV-1002 - Sharma Traders</h3><p>Subtotal: Rs 5,000<br>GST 18%: Rs 900<br><b>Total: Rs 5,900</b></p><p>Vendor found<br>GSTIN missing<br>Due date missing<br>Math correct</p><h3 style='color:orange'>Ask vendor for missing details</h3>",
+mismatch:"<h3>INV-1003 - QuickPrint</h3><p>Subtotal: Rs 10,000<br>GST 18%: Rs 1,800<br><b>Invoice total: Rs 13,500</b></p><p>Expected Rs 11,800, invoice says Rs 13,500<br>Difference: Rs 1,700</p><h3 style='color:red'>Do not pay. Total mismatch</h3>"
+};
+document.getElementById('sampleResult').innerHTML=data[type];
+}
 </script>
 </body>
 </html>
